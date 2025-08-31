@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Product Matcher</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-search"></i>
+                <div>
+                    <h1>Visual Product Matcher</h1>
+                    <p>AI-Powered Product Discovery</p>
+                </div>
+            </div>
+            <button class="help-btn" onclick="toggleHelp()">
+                <i class="fas fa-question-circle"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Image Upload Section -->
+        <section class="upload-section">
+            <div class="upload-container" id="uploadContainer">
+                <div class="upload-content">
+                    <div class="upload-icon">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <h3>Upload an Image</h3>
+                    <p>Upload an image file or enter an image URL to find similar products</p>
+                    
+                    <div class="upload-buttons">
+                        <button class="upload-btn primary" onclick="document.getElementById('fileInput').click()">
+                            <i class="fas fa-upload"></i>
+                            Choose Image File
+                        </button>
+                        
+                        <div class="divider">or</div>
+                        
+                        <button class="upload-btn secondary" onclick="showUrlInput()">
+                            <i class="fas fa-link"></i>
+                            Enter Image URL
+                        </button>
+                    </div>
+
+                    <!-- URL Input (Hidden by default) -->
+                    <div class="url-input-container" id="urlInputContainer" style="display: none;">
+                        <div class="url-input-group">
+                            <input type="url" id="urlInput" placeholder="https://example.com/image.jpg" class="url-input">
+                            <button class="load-btn" onclick="loadImageFromUrl()">Load</button>
+                        </div>
+                        <button class="cancel-btn" onclick="hideUrlInput()">Cancel</button>
+                    </div>
+
+                    <input type="file" id="fileInput" accept="image/*" style="display: none;" onchange="handleFileUpload(event)">
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <div class="loading-container" id="loadingContainer" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p>Analyzing image and finding similar products...</p>
+        </div>
+
+        <!-- Error Display -->
+        <div class="error-container" id="errorContainer" style="display: none;">
+            <div class="error-message" id="errorMessage"></div>
+        </div>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <div class="results-header">
+                <h2>Similar Products (<span id="resultsCount">0</span>)</h2>
+                <div class="filter-info">
+                    Showing results with ≥ <span id="similarityThreshold">0</span>% similarity
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="similarityFilter">Minimum Similarity: <span id="similarityValue">0</span>%</label>
+                    <input type="range" id="similarityFilter" min="0" max="100" value="0" oninput="updateSimilarityFilter(this.value)">
+                    <div class="range-labels">
+                        <span>0%</span>
+                        <span>50%</span>
+                        <span>100%</span>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="categoryFilter">Category:</label>
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid"></div>
+
+            <!-- No Results Message -->
+            <div class="no-results" id="noResults" style="display: none;">
+                <div class="no-results-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3>No products match your filters</h3>
+                <p>Try adjusting the similarity threshold or category filter</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Filter Panel Toggle -->
+    <button class="filter-toggle" onclick="toggleFilterPanel()">
+        <i class="fas fa-filter"></i>
+    </button>
+
+    <!-- Filter Panel -->
+    <div class="filter-panel" id="filterPanel">
+        <div class="filter-panel-content">
+            <div class="filter-panel-header">
+                <h3><i class="fas fa-filter"></i> Filters</h3>
+                <button class="close-btn" onclick="toggleFilterPanel()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="filter-panel-body">
+                <div class="filter-item">
+                    <label>Similarity Score: <span id="panelSimilarityValue">0</span>%</label>
+                    <input type="range" id="panelSimilarityFilter" min="0" max="100" value="0" oninput="updatePanelSimilarity(this.value)">
+                </div>
+                
+                <div class="filter-item">
+                    <label>Category:</label>
+                    <select id="panelCategoryFilter" onchange="updatePanelCategory(this.value)">
+                        <option value="all">All Categories</option>
+                    </select>
+                </div>
+                
+                <button class="clear-filters-btn" onclick="clearFilters()">Clear All Filters</button>
+                
+                <div class="filter-info-panel">
+                    <h4>Current Filters:</h4>
+                    <div class="filter-details">
+                        <div>Similarity: ≥ <span id="panelSimilarityDisplay">0</span>%</div>
+                        <div>Category: <span id="panelCategoryDisplay">All</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="modal-overlay" id="helpModal" onclick="toggleHelp()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <div class="modal-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div>
+                        <h2>How It Works</h2>
+                        <p>Learn how to use Visual Product Matcher</p>
+                    </div>
+                </div>
+                <button class="modal-close" onclick="toggleHelp()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="help-section">
+                    <h3>Welcome to Visual Product Matcher!</h3>
+                    <p>This AI-powered application helps you find visually similar products by analyzing images. Simply upload an image or provide a URL, and our machine learning model will search through our extensive product catalog to find the best matches.</p>
+                </div>
+                
+                <div class="help-features">
+                    <div class="help-feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-upload"></i>
+                        </div>
+                        <div>
+                            <h4>Image Upload</h4>
+                            <p>Upload an image file or enter an image URL to find similar products.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="help-feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div>
+                            <h4>AI-Powered Search</h4>
+                            <p>Our machine learning model analyzes your image and finds visually similar products from our catalog.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="help-feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-filter"></i>
+                        </div>
+                        <div>
+                            <h4>Smart Filtering</h4>
+                            <p>Filter results by similarity score and product category to find exactly what you need.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="help-feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div>
+                            <h4>Detailed Results</h4>
+                            <p>View product details, ratings, prices, and similarity scores for informed decisions.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="help-steps">
+                    <h3>Getting Started</h3>
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4>Upload Your Image</h4>
+                            <p>Click "Choose Image File" to upload from your device, or click "Enter Image URL" to provide a web link to an image.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4>AI Analysis</h4>
+                            <p>Our machine learning model processes your image and extracts visual features to understand what you're looking for.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4>Browse Results</h4>
+                            <p>View similar products with similarity scores, prices, ratings, and detailed information. Use filters to refine your search.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="help-tips">
+                    <h3>💡 Pro Tips</h3>
+                    <ul>
+                        <li>Use high-quality, clear images for better results</li>
+                        <li>Try different angles or lighting conditions if results aren't satisfactory</li>
+                        <li>Use the similarity score filter to focus on the most relevant matches</li>
+                        <li>Filter by category to narrow down product types</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <p>Powered by AI Image Analysis</p>
+                <button class="modal-btn" onclick="toggleHelp()">Got it!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/@tensorflow/tfjs@4.15.0/dist/tf.min.js"></script>
+    <script src="https://unpkg.com/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+    <script>
+        // Check if libraries are loaded
+        window.addEventListener('load', function() {
+            console.log('Window loaded, checking libraries...');
+            console.log('tf object:', typeof tf !== 'undefined' ? 'loaded' : 'undefined');
+            console.log('mobilenet object:', typeof mobilenet !== 'undefined' ? 'loaded' : 'undefined');
+            
+            if (typeof tf === 'undefined') {
+                console.error('TensorFlow.js failed to load');
+                document.body.innerHTML = '<div style="padding: 2rem; text-align: center;"><h1>Error: TensorFlow.js failed to load</h1><p>Please check your internet connection and refresh the page.</p></div>';
+            }
+            if (typeof mobilenet === 'undefined') {
+                console.error('MobileNet failed to load');
+                document.body.innerHTML = '<div style="padding: 2rem; text-align: center;"><h1>Error: MobileNet failed to load</h1><p>Please check your internet connection and refresh the page.</p></div>';
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

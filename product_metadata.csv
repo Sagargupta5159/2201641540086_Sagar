@@ -1,0 +1,56 @@
+filename        , product_category, product_name, brand  , color     , size       , price_range, description
+bag1.jpg        , bag             , bag         , generic, black     , medium     , 20-50      , Stylish black bag
+bag2.jpg        , bag             , bag         , generic, brown     , large      , 30-60      , Classic brown leather bag
+bag3.jpg        , bag             , bag         , generic, blue      , medium     , 25-45      , Modern blue bag
+book1.jpg       , book            , book        , generic, multi     , standard   , 10-25      , Educational book
+book2.jpg       , book            , book        , generic, multi     , standard   , 12-30      , Reference book
+book3.jpg       , book            , book        , generic, multi     , standard   , 8-20       , Novel
+book4.jpg       , book            , book        , generic, multi     , standard   , 15-35      , Textbook
+brush1.jpg      , brush           , brush       , generic, black     , standard   , 5-15       , Makeup brush
+brush2.jpg      , brush           , brush       , generic, black     , standard   , 8-18       , Professional brush
+brush3.jpg      , brush           , brush       , generic, black     , standard   , 6-16       , Cosmetic brush
+brush4.jpg      , brush           , brush       , generic, black     , standard   , 7-17       , Beauty brush
+camera1.jpg     , camera          , camera      , generic, black     , standard   , 200-800    , Digital camera
+camera2.jpg     , camera          , camera      , generic, black     , standard   , 150-600    , Compact camera
+camera3.jpg     , camera          , camera      , generic, black     , standard   , 300-1000   , Professional camera
+cap1-nike.jpg   , cap             , cap         , Nike   , black     , one-size   , 25-45      , Nike branded cap
+cap2-supreme.jpg, cap             , cap         , Supreme, red       , one-size   , 30-60      , Supreme branded cap
+cap3.jpg        , cap             , cap         , generic, blue      , one-size   , 15-35      , Generic blue cap
+icecream1.jpg   , icecream        , ice cream   , generic, vanilla   , standard   , 3-8        , Vanilla ice cream
+icecream2.jpg   , icecream        , ice cream   , generic, chocolate , standard   , 3-8        , Chocolate ice cream
+icecream3.jpg   , icecream        , ice cream   , generic, strawberry, standard   , 3-8        , Strawberry ice cream
+icecream4.jpg   , icecream        , ice cream   , generic, mixed     , standard   , 4-10       , Mixed flavor ice cream
+keyboard1.jpg   , keyboard        , keyboard    , generic, black     , standard   , 50-150     , Mechanical keyboard
+keyboard2.jpg   , keyboard        , keyboard    , generic, black     , standard   , 40-120     , Standard keyboard
+keyboard3.jpg   , keyboard        , keyboard    , generic, black     , standard   , 60-200     , Gaming keyboard
+lipstick1.jpg   , lipstick        , lipstick    , generic, red       , standard   , 15-35      , Red lipstick
+lipstick3.jpg   , lipstick        , lipstick    , generic, pink      , standard   , 15-35      , Pink lipstick
+lsipstick2.jpg  , lipstick        , lipstick    , generic, coral     , standard   , 15-35      , Coral lipstick
+mobile1.jpg     , mobile          , mobile phone, generic, black     , standard   , 300-800    , Smartphone
+mobile2.jpg     , mobile          , mobile phone, generic, white     , standard   , 400-900    , Mobile device
+mobile3.jpg     , mobile          , mobile phone, generic, black     , standard   , 350-850    , Cell phone
+pen1.jpg        , pen             , pen         , generic, blue      , standard   , 2-8        , Blue ballpoint pen
+pen2.jpg        , pen             , pen         , generic, black     , standard   , 2-8        , Black ballpoint pen
+pen3.jpg        , pen             , pen         , generic, red       , standard   , 2-8        , Red ballpoint pen
+perfume1.jpg    , perfume         , perfume     , generic, clear     , standard   , 50-200     , Women's perfume
+perfume2.jpg    , perfume         , perfume     , generic, clear     , standard   , 60-250     , Men's cologne
+ring1.jpg       , ring            , ring        , generic, silver    , adjustable , 100-500    , Silver ring
+ring2.jpg       , ring            , ring        , generic, gold      , adjustable , 200-800    , Gold ring
+ring3.jpg       , ring            , ring        , generic, platinum  , adjustable , 500-1500   , Platinum ring
+sandel1.jpg     , sandal          , sandal      , generic, brown     , 7-10       , 25-60      , Brown leather sandal
+sandel2.jpg     , sandal          , sandal      , generic, black     , 7-10       , 25-60      , Black leather sandal
+sandel3.jpg     , sandal          , sandal      , generic, tan       , 7-10       , 25-60      , Tan leather sandal
+sandel4.jpg     , sandal          , sandal      , generic, white     , 7-10       , 25-60      , White leather sandal
+sandel5.jpg     , sandal          , sandal      , generic, beige     , 7-10       , 25-60      , Beige leather sandal
+shoes1.jpg      , shoes           , shoes       , generic, black     , 7-10       , 40-100     , Black formal shoes
+shoes2.jpg      , shoes           , shoes       , generic, brown     , 7-10       , 40-100     , Brown formal shoes
+shoes3.jpg      , shoes           , shoes       , generic, white     , 7-10       , 50-120     , White sneakers
+shoes4.jpg      , shoes           , shoes       , generic, black     , 7-10       , 45-110     , Black sneakers
+sunglasses1.jpg , sunglasses      , sunglasses  , generic, black     , one-size   , 20-100     , Black sunglasses
+tshirt1.jpg     , tshirt          , t-shirt     , generic, white     , small-large, 15-40      , White cotton t-shirt
+tshirt2.jpg     , tshirt          , t-shirt     , generic, black     , small-large, 15-40      , Black cotton t-shirt
+tshirt3.jpg     , tshirt          , t-shirt     , generic, gray      , small-large, 15-40      , Gray cotton t-shirt
+wristwatch1.jpg , wristwatch      , wristwatch  , generic, silver    , standard   , 100-300    , Silver wristwatch
+wristwatch2.jpg , wristwatch      , wristwatch  , generic, gold      , standard   , 200-500    , Gold wristwatch
+wristwatch3.jpg , wristwatch      , wristwatch  , generic, black     , standard   , 80-250     , Black wristwatch
+
